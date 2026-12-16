@@ -30,6 +30,14 @@ class TimezoneResolverTest {
         assertEquals(Resolution.Zone(berlin, "windows"), r.resolve("W. Europe Standard Time", null))
     }
 
+    /** Added to Windows in October 2026; older ICU data doesn't know them. */
+    @Test fun windowsCanadianZonesFrom2026() {
+        val r = resolver()
+        assertEquals(Resolution.Zone(ZoneId.of("America/Edmonton"), "windows"), r.resolve("Alberta Standard Time", null))
+        assertEquals(Resolution.Zone(ZoneId.of("America/Vancouver"), "windows"), r.resolve("British Columbia Standard Time", null))
+        assertEquals(Resolution.Zone(ZoneId.of("America/Winnipeg"), "windows"), r.resolve("Manitoba Standard Time", null))
+    }
+
     @Test fun windowsIsTrimmedQuotedCaseInsensitive() =
         assertEquals(Resolution.Zone(la, "windows"), resolver().resolve("\"pacific standard time \"", null))
 

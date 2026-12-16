@@ -53,9 +53,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.jhadenfeldt.calendarbridge.android.IcuWindowsZoneLookup
 import dev.jhadenfeldt.calendarbridge.core.IcsParseException
 import dev.jhadenfeldt.calendarbridge.core.IcsParser
+import dev.jhadenfeldt.calendarbridge.core.Icu4jWindowsZoneLookup
 import dev.jhadenfeldt.calendarbridge.core.TimezoneResolver
 import dev.jhadenfeldt.calendarbridge.data.Subscription
 import dev.jhadenfeldt.calendarbridge.data.SubscriptionRepository
@@ -101,7 +101,7 @@ fun EditSubscriptionScreen(subscriptionId: String?, onDone: () -> Unit) {
             val result = withContext(Dispatchers.IO) {
                 when (val f = FeedFetcher().fetch(normalizeUrl(url), null, null, force = true)) {
                     is FetchResult.Ok -> try {
-                        val parsed = IcsParser(TimezoneResolver(IcuWindowsZoneLookup, ZoneId.systemDefault())).parse(f.body)
+                        val parsed = IcsParser(TimezoneResolver(Icu4jWindowsZoneLookup, ZoneId.systemDefault())).parse(f.body)
                         Result.success(parsed.calendarName)
                     } catch (e: IcsParseException) { Result.failure(e) }
                     is FetchResult.Failed -> Result.failure(IllegalStateException(f.message))
