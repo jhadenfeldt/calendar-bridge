@@ -3,9 +3,9 @@ package dev.jhadenfeldt.calendarbridge.sync
 import android.content.Context
 import android.util.Log
 import dev.jhadenfeldt.calendarbridge.android.CalendarStore
-import dev.jhadenfeldt.calendarbridge.android.IcuWindowsZoneLookup
 import dev.jhadenfeldt.calendarbridge.core.IcsParseException
 import dev.jhadenfeldt.calendarbridge.core.IcsParser
+import dev.jhadenfeldt.calendarbridge.core.Icu4jWindowsZoneLookup
 import dev.jhadenfeldt.calendarbridge.core.SyncPlanner
 import dev.jhadenfeldt.calendarbridge.core.TimezoneResolver
 import dev.jhadenfeldt.calendarbridge.data.SubscriptionRepository
@@ -38,7 +38,7 @@ class SyncEngine(
                     Result.success(Unit)
                 }
                 is FetchResult.Ok -> {
-                    val parsed = IcsParser(TimezoneResolver(IcuWindowsZoneLookup, ZoneId.systemDefault())).parse(fetched.body)
+                    val parsed = IcsParser(TimezoneResolver(Icu4jWindowsZoneLookup, ZoneId.systemDefault())).parse(fetched.body)
                     val plan = SyncPlanner.plan(store.existingRows(calendarId), parsed.events, force)
                     // Writes span several transactions. Drop the validators first so a write that fails
                     // partway gets a full refetch + diff next time instead of a 304 that never repairs it.

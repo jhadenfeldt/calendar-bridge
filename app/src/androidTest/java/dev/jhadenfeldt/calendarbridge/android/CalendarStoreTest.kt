@@ -8,6 +8,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import dev.jhadenfeldt.calendarbridge.core.IcsParser
+import dev.jhadenfeldt.calendarbridge.core.Icu4jWindowsZoneLookup
 import dev.jhadenfeldt.calendarbridge.core.SyncPlanner
 import dev.jhadenfeldt.calendarbridge.core.TimezoneResolver
 import org.junit.After
@@ -32,7 +33,7 @@ class CalendarStoreTest {
 
     private val events by lazy {
         val text = InstrumentationRegistry.getInstrumentation().context.assets.open("outlook-sample.ics").bufferedReader().readText()
-        IcsParser(TimezoneResolver(IcuWindowsZoneLookup, ZoneId.of("Europe/Berlin"))).parse(text).events
+        IcsParser(TimezoneResolver(Icu4jWindowsZoneLookup, ZoneId.of("Europe/Berlin"))).parse(text).events
     }
 
     @Before fun setUp() {

@@ -74,10 +74,10 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.okhttp)
     implementation(libs.biweekly)
+    implementation(libs.icu4j)
     debugImplementation(libs.androidx.ui.tooling)
 
     testImplementation(libs.junit)
-    testImplementation(libs.icu4j)
     testImplementation(libs.okhttp.mockwebserver)
 
     androidTestImplementation(libs.androidx.test.ext.junit)
